@@ -774,7 +774,7 @@ function submitPO() {
             error: function(err) {
                 $.LoadingOverlay("hide");
                 btn.removeClass('btn-progress').attr('disabled', false);
-                let msg = err.responseJSON?.message || err.responseJSON?.errors ? JSON.stringify(err.responseJSON.errors) : 'Terjadi kesalahan sistem';
+                let msg = err.responseJSON?.message || (err.responseJSON?.errors ? JSON.stringify(err.responseJSON.errors) : 'Terjadi kesalahan sistem (kode ' + err.status + ')');
                 Swal.fire('Gagal', msg, 'error');
             }
         });

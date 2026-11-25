@@ -310,7 +310,7 @@ class PurchaseOrderController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'po_number' => 'required|string|max:50',
+            'po_number' => 'required|string|max:50|unique:purchase_orders,po_number',
             'supplier_id' => 'required|exists:suppliers,id',
             'warehouse_id' => 'required|exists:warehouses,id',
             'po_date' => 'required|date',
@@ -318,6 +318,8 @@ class PurchaseOrderController extends Controller
             'items.*.product_name' => 'required|string',
             'items.*.qty' => 'required|numeric|min:0.01',
             'items.*.price' => 'required|numeric|min:0',
+        ], [
+            'po_number.unique' => 'Nomor PO sudah dipakai PO lain. Gunakan nomor PO yang berbeda.',
         ]);
 
         if ($validator->fails()) {
@@ -356,7 +358,7 @@ class PurchaseOrderController extends Controller
                     'purchase_order_id' => $po->id,
                     'product_id' => $productId,
                     'product_name' => $item['product_name'],
-                    'description' => $item['description'],
+                    'description' => $item['description'] ?? null,
                     'satuan' => $item['satuan'] ?? null,
                     'quantity' => $item['qty'],
                     'unit_price' => $item['price'],
@@ -396,7 +398,7 @@ class PurchaseOrderController extends Controller
     public function update(Request $request, $id)
     {
         $validator = Validator::make($request->all(), [
-            'po_number' => 'required|string|max:50',
+            'po_number' => ['required','string','max:50',\Illuminate\Validation\Rule::unique('purchase_orders','po_number')->ignore($id)],
             'supplier_id' => 'required|exists:suppliers,id',
             'warehouse_id' => 'required|exists:warehouses,id',
             'po_date' => 'required|date',
@@ -404,6 +406,8 @@ class PurchaseOrderController extends Controller
             'items.*.product_name' => 'required|string',
             'items.*.qty' => 'required|numeric|min:0.01',
             'items.*.price' => 'required|numeric|min:0',
+        ], [
+            'po_number.unique' => 'Nomor PO sudah dipakai PO lain. Gunakan nomor PO yang berbeda.',
         ]);
 
         if ($validator->fails()) {
@@ -446,7 +450,7 @@ class PurchaseOrderController extends Controller
                 $data = [
                     'product_id' => $productId,
                     'product_name' => $item['product_name'],
-                    'description' => $item['description'],
+                    'description' => $item['description'] ?? null,
                     'satuan' => $item['satuan'] ?? null,
                     'quantity' => $item['qty'],
                     'unit_price' => $item['price'],
