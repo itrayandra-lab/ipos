@@ -26,6 +26,7 @@ class PettyCashTransaction extends Model
     {
         $rows = static::query()
             ->orderByRaw('COALESCE(transaction_date, DATE(created_at)) asc')
+            ->orderByRaw("CASE WHEN type = 'in' THEN 0 ELSE 1 END asc") // dalam sehari, kas masuk dihitung dulu
             ->orderBy('id')
             ->lockForUpdate()
             ->get();
@@ -62,6 +63,7 @@ class PettyCashTransaction extends Model
     {
         $last = static::query()
             ->orderByRaw('COALESCE(transaction_date, DATE(created_at)) desc')
+            ->orderByRaw("CASE WHEN type = 'in' THEN 0 ELSE 1 END desc")
             ->orderByDesc('id')
             ->first();
 
