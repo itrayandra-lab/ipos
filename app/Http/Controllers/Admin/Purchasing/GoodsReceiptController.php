@@ -404,6 +404,13 @@ class GoodsReceiptController extends Controller
     {
         $items = collect($request->items ?? [])->map(function ($item) {
             $item['expiry_date'] = normalize_expiry_date($item['expiry_date'] ?? null);
+            // Form mengirim '' untuk id yang kosong (mis. batch return belum tertaut ke PO);
+            // kolom angka di DB menolak '' sehingga harus null.
+            foreach (['purchase_order_item_id', 'supplier_return_item_id', 'product_id', 'variant_id'] as $k) {
+                if (array_key_exists($k, $item) && $item[$k] === '') {
+                    $item[$k] = null;
+                }
+            }
             return $item;
         })->all();
         $request->merge(['items' => $items]);
@@ -570,6 +577,13 @@ class GoodsReceiptController extends Controller
     {
         $items = collect($request->items ?? [])->map(function ($item) {
             $item['expiry_date'] = normalize_expiry_date($item['expiry_date'] ?? null);
+            // Form mengirim '' untuk id yang kosong (mis. batch return belum tertaut ke PO);
+            // kolom angka di DB menolak '' sehingga harus null.
+            foreach (['purchase_order_item_id', 'supplier_return_item_id', 'product_id', 'variant_id'] as $k) {
+                if (array_key_exists($k, $item) && $item[$k] === '') {
+                    $item[$k] = null;
+                }
+            }
             return $item;
         })->all();
         $request->merge(['items' => $items]);
