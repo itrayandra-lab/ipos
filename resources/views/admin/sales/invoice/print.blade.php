@@ -418,7 +418,7 @@
                 </td>
                 <td style="text-align: left;">
                     <div class="sig-title">Penerima</div>
-                    <div class="sig-name">{{ $transaction->customer_name ?? ($transaction->customer->name ?? 'Pelanggan Umum') }}</div>
+                    <div class="sig-name">&nbsp;</div>
                 </td>
             </tr>
         </table>
