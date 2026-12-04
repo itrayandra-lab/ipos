@@ -53,7 +53,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label>No. Invoice</label>
-                                    <input type="text" name="invoice_number" class="form-control" value="{{ $transaction->invoice_number }}" readonly>
+                                    <input type="text" name="invoice_number" class="form-control" value="{{ $transaction->invoice_number }}">
                                 </div>
                             </div>
                             <div class="col-md-4">
