@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\DB;
 
 class InvoiceService
 {
+    /** Format nomor invoice yang diterima saat input manual (sama dengan generate()). */
+    public const PATTERN = '/^INV\/BL\/(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\/\d{2}\/\d{4}$/';
+
     /**
      * Roman numeral mapping for months
      */

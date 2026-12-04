@@ -196,7 +196,7 @@ class SalesDocumentController extends Controller
     {
         $this->requireInvoiceAccess();
         $request->validate([
-            'invoice_number' => 'nullable|string|max:50|unique:transactions,invoice_number',
+            'invoice_number' => ['nullable', 'string', 'max:50', 'regex:' . InvoiceService::PATTERN, 'unique:transactions,invoice_number'],
             'customer_id' => 'nullable|exists:customers,id',
             'customer_name' => 'nullable|string|max:150',
             'customer_phone' => 'nullable|string|max:30',
@@ -450,7 +450,14 @@ class SalesDocumentController extends Controller
             return redirect()->back()->with('error', 'Invoice yang sudah lunas atau sudah memiliki pembayaran tidak dapat diubah.')->withInput();
         }
 
+        // Format hanya dicek bila nomor diganti, supaya invoice lama dengan format lain tetap bisa disimpan
+        $invoiceRules = ['nullable', 'string', 'max:50', 'unique:transactions,invoice_number,' . $transaction->id];
+        if ($request->invoice_number && $request->invoice_number !== $transaction->invoice_number) {
+            $invoiceRules[] = 'regex:' . InvoiceService::PATTERN;
+        }
+
         $request->validate([
+            'invoice_number' => $invoiceRules,
             'customer_id' => 'nullable|exists:customers,id',
             'customer_name' => 'nullable|string|max:150',
             'customer_phone' => 'nullable|string|max:30',
@@ -521,6 +528,7 @@ class SalesDocumentController extends Controller
                 $txDate = $request->transaction_date ? Carbon::parse($request->transaction_date) : $transaction->created_at;
                 
                 $transaction->update([
+                    'invoice_number'   => $request->invoice_number ?: $transaction->invoice_number,
                     'customer_id'      => $request->customer_id,
                     'customer_name'    => $request->customer_name,
                     'customer_phone'   => $request->customer_phone,
