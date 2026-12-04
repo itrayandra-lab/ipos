@@ -412,9 +412,13 @@
         <!-- Signatures -->
         <table class="signatures">
             <tr>
-                <td style="text-align: left; width: 100%;">
+                <td style="text-align: left; width: 70%;">
                     <div class="sig-title">Hormat kami</div>
                     <div class="sig-name">{{ $transaction->user->name ?? 'Admin' }}</div>
+                </td>
+                <td style="text-align: left;">
+                    <div class="sig-title">Penerima</div>
+                    <div class="sig-name">{{ $transaction->customer_name ?? ($transaction->customer->name ?? 'Pelanggan Umum') }}</div>
                 </td>
             </tr>
         </table>
